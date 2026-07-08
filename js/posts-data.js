@@ -37,10 +37,9 @@ const POSTS = [
 
 /* category display names + colors are cosmetic only, edit freely */
 const CATEGORIES = {
-  skate:     "Skate",
-  snow:      "Snowboard",
-  golf:      "Golf",
+  skatebarding:     "Skateboarding",
+  philosophy:      "Philosophy",
   warhammer: "Warhammer",
   art:       "Art",
-  language:  "Language"
+  projects:  "projects",
 };
