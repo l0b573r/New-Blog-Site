@@ -1,0 +1,326 @@
+/* ===================================================================
+   SIGNAL LOG — retro terminal stylesheet
+   Edit the variables below to change the whole site's look.
+   =================================================================== */
+
+:root {
+  /* -- palette -- */
+  --bg:          #0a0e16;   /* deep navy-black, the "screen off" color */
+  --panel:       #10182a;   /* terminal window body */
+  --panel-edge:  #1c2942;   /* window borders / dividers */
+  --text:        #ffb347;   /* amber phosphor — primary text */
+  --text-dim:    #8a6a3a;   /* muted amber — meta text, timestamps */
+  --accent:      #4fd1c5;   /* dusty teal — links, highlights */
+  --accent-dim:  #2f6e68;
+  --alert:       #ff6b57;   /* sparingly: warnings, "new" tags */
+  --bg-crt:      rgba(255, 179, 71, 0.035);
+
+  /* -- type -- */
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'Space Mono', monospace;
+
+  /* -- layout -- */
+  --max-width: 900px;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* subtle scanline overlay across the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--bg-crt) 0px,
+    var(--bg-crt) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 999;
+  mix-blend-mode: overlay;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--accent-dim);
+}
+a:hover, a:focus { color: var(--text); border-bottom-color: var(--text); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+/* ---------------- terminal window chrome ---------------- */
+.term {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px rgba(255,179,71,0.05), 0 20px 60px rgba(0,0,0,0.5);
+  margin-bottom: 28px;
+  overflow: hidden;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--panel-edge);
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.term-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--text-dim);
+  display: inline-block;
+}
+.term-dot:nth-child(2) { background: var(--accent-dim); }
+.term-dot:nth-child(3) { background: var(--alert); opacity: 0.7; }
+.term-title {
+  margin-left: 8px;
+  letter-spacing: 0.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.term-body { padding: 24px 24px 28px; }
+@media (max-width: 600px) { .term-body { padding: 18px 16px 22px; } }
+
+/* ---------------- headings & display type ---------------- */
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: var(--text);
+  text-shadow: 0 0 8px rgba(255,179,71,0.25);
+}
+h1 { font-size: 22px; margin: 0 0 10px; }
+h2 { font-size: 16px; margin: 30px 0 14px; }
+h3 { font-size: 13px; margin: 22px 0 10px; color: var(--accent); }
+
+.eyebrow {
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------------- boot / typing sequence ---------------- */
+#boot-line::after {
+  content: "\2588";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* ---------------- nav / directory tree ---------------- */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--panel-edge);
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text);
+}
+.logo span { color: var(--accent); }
+
+.tree-nav {
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tree-nav li { padding: 2px 0; color: var(--text-dim); }
+.tree-nav a { color: var(--text); border-bottom: none; }
+.tree-nav a:hover { color: var(--accent); }
+.tree-branch { color: var(--text-dim); margin-right: 6px; }
+
+/* top nav bar (simple horizontal, used on all pages) */
+.topnav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.topnav a { color: var(--text-dim); border-bottom: none; }
+.topnav a:hover, .topnav a.active { color: var(--accent); }
+
+/* ---------------- layout grid ---------------- */
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* ---------------- post list / log entries ---------------- */
+.log-entry {
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--panel-edge);
+}
+.log-entry:last-child { border-bottom: none; }
+.log-meta {
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.tag {
+  border: 1px solid var(--accent-dim);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.log-entry h3 { margin: 4px 0 6px; font-size: 14px; }
+.log-entry p { margin: 0 0 8px; color: var(--text); opacity: 0.9; }
+.read-more { font-size: 13px; }
+
+/* ---------------- filters ---------------- */
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 18px 0 24px;
+}
+.filter-btn {
+  font-family: var(--font-body);
+  background: transparent;
+  border: 1px solid var(--panel-edge);
+  color: var(--text-dim);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.filter-btn:hover { border-color: var(--accent-dim); color: var(--text); }
+.filter-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* ---------------- sidebar panels ---------------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+.panel dl { margin: 10px 0 0; }
+.panel dt { color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+.panel dd { margin: 0 0 10px; color: var(--text); }
+
+/* ---------------- subscribe form ---------------- */
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+.subscribe-form label {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.subscribe-form input[type="email"] {
+  font-family: var(--font-body);
+  background: var(--bg);
+  border: 1px solid var(--panel-edge);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: var(--radius);
+}
+.subscribe-form input[type="email"]:focus { outline: 2px solid var(--accent); }
+.subscribe-form button {
+  font-family: var(--font-body);
+  background: var(--accent-dim);
+  color: var(--bg);
+  border: none;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+.subscribe-form button:hover { background: var(--accent); }
+.form-note { font-size: 11px; color: var(--text-dim); margin-top: 8px; }
+
+/* ---------------- essay page ---------------- */
+.essay-body p { margin: 0 0 16px; }
+.essay-body { font-size: 15.5px; }
+.back-link { display: inline-block; margin-bottom: 18px; font-size: 13px; }
+
+/* ---------------- footer ---------------- */
+.site-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--panel-edge);
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------------- misc ---------------- */
+.hr-ascii {
+  color: var(--panel-edge);
+  overflow: hidden;
+  white-space: nowrap;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin: 20px 0;
+  user-select: none;
+}

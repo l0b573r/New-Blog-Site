@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signal Log — dispatches on hobbies, badly organized on purpose</title>
+<meta name="description" content="A personal log of writing on skateboarding, snowboarding, golf, Warhammer, art, and learning Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <div class="logo">SIGNAL_LOG<span>.exe</span></div>
+    <nav class="topnav">
+      <a href="index.html" class="active">home</a>
+      <a href="essays.html">all entries</a>
+      <a href="essays.html#subscribe">subscribe</a>
+    </nav>
+  </header>
+
+  <div class="term">
+    <div class="term-bar">
+      <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+      <span class="term-title">jord@signal-log: ~</span>
+    </div>
+    <div class="term-body">
+      <span class="eyebrow">// boot sequence</span>
+      <h1 id="boot-line" data-text="Loading interests... skate, snow, golf, Warhammer, art, Spanish. Done.">Loading interests... skate, snow, golf, Warhammer, art, Spanish. Done.</h1>
+      <p>
+        This is a running log of writing on whatever I'm currently obsessed with —
+        which changes weekly. No theme, no niche, no content calendar. Just entries,
+        filed by category, in case you only care about one of them.
+      </p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <main>
+      <h2>&gt; latest transmissions</h2>
+      <div id="latest-posts"><!-- populated by js/script.js from js/posts-data.js --></div>
+      <p><a href="essays.html">view the full archive &rarr;</a></p>
+    </main>
+
+    <aside>
+      <div class="panel">
+        <span class="eyebrow">directory</span>
+        <ul class="tree-nav">
+          <li><span class="tree-branch">├──</span><a href="essays.html?cat=skate">skate/</a></li>
+          <li><span class="tree-branch">├──</span><a href="essays.html?cat=snow">snow/</a></li>
+          <li><span class="tree-branch">├──</span><a href="essays.html?cat=golf">golf/</a></li>
+          <li><span class="tree-branch">├──</span><a href="essays.html?cat=warhammer">warhammer/</a></li>
+          <li><span class="tree-branch">├──</span><a href="essays.html?cat=art">art/</a></li>
+          <li><span class="tree-branch">└──</span><a href="essays.html?cat=language">language/</a></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <span class="eyebrow">system status</span>
+        <dl>
+          <dt>Visits, this browser</dt>
+          <dd id="visit-count">000000</dd>
+          <dt>Entries filed</dt>
+          <dd><span id="entry-count">3</span> and counting</dd>
+          <dt>Status</dt>
+          <dd><span class="blink">●</span> transmitting</dd>
+        </dl>
+      </div>
+
+      <div class="panel" id="subscribe">
+        <span class="eyebrow">get notified</span>
+        <p style="margin: 8px 0 0; font-size: 13px;">New entry, straight to your inbox. No spam, no schedule — just posts as they happen.</p>
+        <!--
+          SETUP REQUIRED: replace YOUR-USERNAME below with your real
+          Buttondown username once you've created a free account.
+          See README.md → "Setting up the subscribe form".
+        -->
+        <form action="https://buttondown.email/api/emails/embed-subscribe/YOUR-USERNAME"
+              method="post" target="_blank" class="subscribe-form">
+          <label for="bd-email-home">Email address</label>
+          <input type="email" id="bd-email-home" name="email" placeholder="you@example.com" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="form-note">Powered by Buttondown — swap for Formspree/Mailchimp any time, see README.</p>
+      </div>
+    </aside>
+  </div>
+
+  <p class="hr-ascii">-------------------------------------------------------------------</p>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> — built with a terminal aesthetic, deployed like it's 1999</span>
+    <span><a href="https://github.com/">source on github</a></span>
+  </footer>
+</div>
+
+<script src="js/posts-data.js"></script>
+<script src="js/script.js"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

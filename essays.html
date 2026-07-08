@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All entries — Signal Log</title>
+<meta name="description" content="Full archive of writing on skateboarding, snowboarding, golf, Warhammer, art, and learning Spanish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header">
+    <div class="logo">SIGNAL_LOG<span>.exe</span></div>
+    <nav class="topnav">
+      <a href="index.html">home</a>
+      <a href="essays.html" class="active">all entries</a>
+      <a href="#subscribe">subscribe</a>
+    </nav>
+  </header>
+
+  <div class="term">
+    <div class="term-bar">
+      <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+      <span class="term-title">jord@signal-log: ~/archive</span>
+    </div>
+    <div class="term-body">
+      <span class="eyebrow">// full archive</span>
+      <h1>every entry, filed by category</h1>
+      <p>Filter by whatever you're actually here for. Everything else is just noise you can skip.</p>
+
+      <div class="filters" id="filter-bar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="skate">Skate</button>
+        <button class="filter-btn" data-filter="snow">Snowboard</button>
+        <button class="filter-btn" data-filter="golf">Golf</button>
+        <button class="filter-btn" data-filter="warhammer">Warhammer</button>
+        <button class="filter-btn" data-filter="art">Art</button>
+        <button class="filter-btn" data-filter="language">Language</button>
+      </div>
+
+      <div id="post-list"><!-- populated by js/script.js from js/posts-data.js --></div>
+    </div>
+  </div>
+
+  <div class="panel" id="subscribe">
+    <span class="eyebrow">get notified</span>
+    <p style="margin: 8px 0 0; font-size: 13px;">New entry, straight to your inbox. No spam, no schedule — just posts as they happen.</p>
+    <form action="https://buttondown.email/api/emails/embed-subscribe/YOUR-USERNAME"
+          method="post" target="_blank" class="subscribe-form">
+      <label for="bd-email-archive">Email address</label>
+      <input type="email" id="bd-email-archive" name="email" placeholder="you@example.com" required>
+      <button type="submit">Subscribe</button>
+    </form>
+    <p class="form-note">Powered by Buttondown — swap for Formspree/Mailchimp any time, see README.</p>
+  </div>
+
+  <footer class="site-footer">
+    <span>© <span id="year"></span> — built with a terminal aesthetic, deployed like it's 1999</span>
+    <span><a href="https://github.com/">source on github</a></span>
+  </footer>
+</div>
+
+<script src="js/posts-data.js"></script>
+<script src="js/script.js"></script>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  // if the URL has ?cat=skate etc, pre-select that filter on load
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get("cat");
+  if (cat) {
+    const btn = document.querySelector(`.filter-btn[data-filter="${cat}"]`);
+    if (btn) setTimeout(() => btn.click(), 0);
+  }
+</script>
+</body>
+</html>
